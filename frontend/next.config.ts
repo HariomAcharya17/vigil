@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
-const backend = process.env.VIGIL_BACKEND_URL ?? "http://localhost:8000";
+// On Vercel, the top-level rewrites in vercel.json send /api to the backend
+// service before requests reach Next, so the proxy below is only for local dev
+// and Docker.
+const backend = process.env.VERCEL ? undefined : (process.env.VIGIL_BACKEND_URL ?? "http://localhost:8000");
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -8,7 +11,7 @@ const nextConfig: NextConfig = {
   // The browser only talks to this origin; Next proxies /api to the backend,
   // so no CORS is needed and the backend can stay on a private network.
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
+    return backend ? [{ source: "/api/:path*", destination: `${backend}/api/:path*` }] : [];
   },
   async headers() {
     return [

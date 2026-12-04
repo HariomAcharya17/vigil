@@ -29,7 +29,11 @@ def _list(name: str, default: list[str]) -> list[str]:
 @dataclass(frozen=True)
 class Settings:
     database_url: str = field(
-        default_factory=lambda: os.getenv("VIGIL_DATABASE_URL", "sqlite+aiosqlite:///./vigil.db")
+        default_factory=lambda: os.getenv(
+            "VIGIL_DATABASE_URL",
+            # Vercel functions can only write to /tmp.
+            "sqlite+aiosqlite:////tmp/vigil.db" if os.getenv("VERCEL") else "sqlite+aiosqlite:///./vigil.db",
+        )
     )
     # Origins allowed to call the API directly from a browser.
     cors_origins: list[str] = field(
