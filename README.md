@@ -16,6 +16,8 @@
   <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white" alt="Next.js 16" />
 </p>
 
+<p align="center"><b><a href="https://vigil-two-brown.vercel.app">Try it live: vigil-two-brown.vercel.app</a></b></p>
+
 There are no accounts and no sign-up, and your API keys are never stored.
 
 ## Screenshots
