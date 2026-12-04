@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # Optional: enables the AI judge and tailored fix plans.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      VIGIL_CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - vigil-data:/data
+    # Not published: only the frontend proxy reaches it.
+    expose: ["8000"]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VIGIL_BACKEND_URL: http://backend:8000
+    ports: ["3000:3000"]
+    depends_on: [backend]
+
+volumes:
+  vigil-data:

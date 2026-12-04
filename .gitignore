@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.DS_Store
